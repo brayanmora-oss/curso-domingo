@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso VIP Ventas Solares | Diseño Interactivo</title>
+  <style>
+    :root {
+      --brand-red:#c81722;
+      --brand-red-dark:#7f1017;
+      --solar:#f2b830;
+      --teal:#0f766e;
+      --blue:#2563eb;
+      --green:#4d7c0f;
+      --ink:#101828;
+      --body:#263245;
+      --muted:#647084;
+      --paper:#fffdf8;
+      --panel:#ffffff;
+      --line:rgba(15,23,42,.12);
+      --line-strong:rgba(15,23,42,.18);
+      --shadow:0 24px 70px rgba(10,16,28,.24);
+      --radius:24px;
+    }
+    * { box-sizing:border-box; }
+    button { font:inherit; }
+    html, body {
+      margin:0; width:100%; height:100%; overflow:hidden;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink);
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.05) 0 1px, transparent 1px 28px),
+        linear-gradient(150deg, #14171d 0%, #233040 46%, #5b311f 100%);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), transparent 32%, rgba(0,0,0,.18));
+      mix-blend-mode:screen; opacity:.45;
+    }
+    .viewport { width:100vw; height:100vh; padding:18px 18px 72px; display:grid; place-items:center; position:relative; z-index:1; }
+    .slide {
+      --accent:var(--solar);
+      --accent-2:var(--brand-red);
+      --hero-a:#263241;
+      --hero-b:#53351f;
+      --soft-bg:#fff7df;
+      width:min(calc(100vw - 36px), calc((100vh - 92px) * 1.7778));
+      height:min(calc(100vh - 92px), calc((100vw - 36px) / 1.7778));
+      min-width:320px;
+      min-height:180px;
+      background:var(--paper); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.72);
+      display:grid; grid-template-rows: 30% 70%; position:relative;
+      isolation:isolate;
+    }
+    .slide::after {
+      content:""; position:absolute; inset:auto 0 0; height:5px;
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index:5;
+    }
+    .slide.cover { grid-template-rows:100%; }
+    .m1 { --accent:#f2b830; --accent-2:#d9480f; --hero-a:#4c3a0b; --hero-b:#a1420c; --soft-bg:#fff7df; }
+    .m2 { --accent:#14b8a6; --accent-2:#2563eb; --hero-a:#103f42; --hero-b:#17466f; --soft-bg:#e9fbf8; }
+    .m3 { --accent:#65a30d; --accent-2:#a16207; --hero-a:#22381f; --hero-b:#57431c; --soft-bg:#f3f9e8; }
+    .m4 { --accent:#e11d48; --accent-2:#f59e0b; --hero-a:#421627; --hero-b:#7b2518; --soft-bg:#fff1f2; }
+
+    .hero {
+      position:relative; overflow:hidden; color:#fff; padding:22px 28px 20px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.12) 0 1px, transparent 1px 24px),
+        linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    }
+    .hero::before {
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.13), transparent 45%),
+        linear-gradient(180deg, transparent, rgba(0,0,0,.18));
+      pointer-events:none;
+    }
+    .hero::after {
+      content:""; position:absolute; right:0; bottom:0; width:36%; height:100%;
+      background:linear-gradient(125deg, transparent 0 32%, rgba(255,255,255,.12) 32% 45%, transparent 45%);
+      pointer-events:none;
+    }
+    .heroTop { position:relative; z-index:2; display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+    .logoWrap { 
+      background:rgba(255,255,255,.92); 
+      border:1px solid rgba(255,255,255,.6); 
+      backdrop-filter:blur(10px); 
+      padding:7px 10px; 
+      border-radius:12px; 
+      box-shadow:0 8px 22px rgba(0,0,0,.12);
+      width:max-content;
+      max-width:100%;
+    }
+    .logoWrap img { width:104px; height:auto; display:block; }
+    .heroMeta { display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; padding:8px 11px; border-radius:999px;
+      font-size:11px; font-weight:850; letter-spacing:0;
+      background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.24);
+      backdrop-filter:blur(10px); color:#fff; text-transform:uppercase;
+    }
+    .heroText { position:relative; z-index:2; max-width:86%; }
+    .eyebrow { margin:0 0 8px; font-size:12px; font-weight:850; letter-spacing:0; text-transform:uppercase; color:rgba(255,255,255,.86); }
+    .headline { margin:0; line-height:1.02; letter-spacing:0; text-wrap:balance; }
+    .headline.short { font-size:50px; }
+    .headline.medium { font-size:42px; }
+    .headline.long { font-size:35px; }
+    .subhead { margin:9px 0 0; max-width:820px; font-size:17px; line-height:1.28; font-weight:650; color:rgba(255,255,255,.93); }
+
+    .body {
+      padding:18px 22px 22px;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--soft-bg) 62%, #fff 38%) 0%, #fff 34%),
+        var(--panel);
+      display:grid; grid-template-columns: 1.18fr .82fr; gap:16px; min-height:0;
+    }
+    .left, .right { min-height:0; display:grid; align-content:start; }
+    .sectionTitle { display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:13px; font-weight:900; letter-spacing:0; color:#182235; }
+    .box {
+      width:24px; height:24px; display:grid; place-items:center; border-radius:8px;
+      background:color-mix(in srgb, var(--accent) 22%, #fff 78%);
+      color:#172033; font-size:11px; font-weight:900; border:1px solid color-mix(in srgb, var(--accent) 34%, #fff 66%);
+    }
+    .objective {
+      margin:0 0 10px; padding:11px 13px; border-radius:14px;
+      background:rgba(255,255,255,.78); border:1px solid color-mix(in srgb, var(--accent) 24%, #fff 76%);
+      color:#344054; font-size:13px; line-height:1.38; box-shadow:0 8px 22px rgba(15,23,42,.05);
+    }
+    .bulletGrid { display:grid; gap:8px; }
+    .bulletGrid.cols2 { grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px; }
+    .bullet {
+      display:flex; gap:9px; align-items:flex-start; padding:9px 10px; border-radius:13px;
+      background:#fff; border:1px solid var(--line); box-shadow:0 5px 14px rgba(15,23,42,.045);
+      color:#273142; line-height:1.31;
+    }
+    .bullet.normal { font-size:13px; min-height:48px; }
+    .bullet.dense { font-size:12.1px; min-height:43px; }
+    .tick {
+      flex:0 0 auto; width:19px; height:19px; margin-top:1px; border-radius:999px;
+      display:grid; place-items:center; color:#fff; font-weight:900; font-size:10px;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow:0 6px 14px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+
+    .rightStack { display:grid; gap:10px; }
+    .card { position:relative; overflow:hidden; border-radius:14px; background:#fff; border:1px solid var(--line); box-shadow:0 8px 18px rgba(15,23,42,.05); padding:13px 13px 14px; }
+    .card::before { content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .cardTitle { margin:0 0 7px; font-size:13px; font-weight:900; letter-spacing:0; color:#0f172a; }
+    .card p { margin:0; color:#485264; font-size:12.6px; line-height:1.42; }
+    .note { border-radius:14px; padding:10px 11px; font-size:12.3px; line-height:1.35; color:#46505f; background:color-mix(in srgb, var(--soft-bg) 82%, #fff 18%); border:1px dashed color-mix(in srgb, var(--accent) 34%, #fff 66%); }
+    .exerciseLines { display:grid; gap:12px; margin-top:10px; }
+    .exerciseLines div { height:1px; background:repeating-linear-gradient(90deg, rgba(91,98,112,.75) 0 14px, transparent 14px 22px); }
+
+    .coverCanvas { position:absolute; inset:0; }
+    .coverCanvas::before {
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(115deg, transparent 0 55%, rgba(255,255,255,.10) 55% 56%, transparent 56% 100%),
+        linear-gradient(150deg, rgba(255,255,255,.10), transparent 28%);
+    }
+    .coverLayout { position:relative; z-index:2; display:grid; grid-template-columns: 1.08fr .92fr; gap:26px; padding:36px 40px; height:100%; }
+    .coverMain { color:#fff; display:flex; flex-direction:column; justify-content:space-between; }
+    .coverMain .headline { max-width:760px; }
+    .coverBadges { display:flex; gap:10px; flex-wrap:wrap; }
+    .coverBadge { display:inline-flex; align-items:center; gap:8px; padding:10px 13px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.22); font-size:11px; font-weight:850; letter-spacing:0; text-transform:uppercase; backdrop-filter:blur(10px); }
+    .coverPanel { align-self:end; background:rgba(255,255,255,.97); border:1px solid rgba(255,255,255,.74); box-shadow:0 18px 40px rgba(0,0,0,.14); border-radius:20px; padding:18px; position:relative; overflow:hidden; }
+    .coverPanel::before { content:""; position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); }
+    .coverPanel h3 { margin:0 0 10px; font-size:17px; letter-spacing:0; color:#101827; }
+    .chipGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .chip { border-radius:13px; padding:10px 11px; border:1px solid color-mix(in srgb, var(--accent) 25%, #fff 75%); background:color-mix(in srgb, var(--soft-bg) 86%, #fff 14%); color:#2b3342; font-size:13px; line-height:1.26; font-weight:750; }
+    .coverBrand { position:absolute; left:18px; bottom:10px; font-size:10px; color:rgba(255,255,255,.64); letter-spacing:0; text-transform:uppercase; z-index:2; }
+
+    .denseSlide { grid-template-rows:28% 72%; }
+    .denseSlide .hero { padding:18px 24px 17px; }
+    .denseSlide .headline.short { font-size:44px; }
+    .denseSlide .headline.medium { font-size:37px; }
+    .denseSlide .headline.long { font-size:31px; }
+    .denseSlide .subhead { font-size:15px; line-height:1.24; margin-top:7px; }
+    .denseSlide .body { padding:14px 18px 18px; gap:12px; }
+    .denseSlide .objective { font-size:12.1px; padding:9px 11px; margin-bottom:8px; }
+    .denseSlide .bulletGrid, .denseSlide .rightStack { gap:7px; }
+    .denseSlide .bullet { padding:8px 9px; }
+    .denseSlide .card { padding:11px 12px 12px; }
+    .denseSlide .card p, .denseSlide .note { font-size:11.8px; }
+    .ultraDense { grid-template-rows:26% 74%; }
+    .ultraDense .hero { padding:16px 22px 15px; }
+    .ultraDense .headline.short { font-size:39px; }
+    .ultraDense .headline.medium { font-size:33px; }
+    .ultraDense .headline.long { font-size:28px; }
+    .ultraDense .subhead { font-size:13.7px; line-height:1.22; margin-top:6px; }
+    .ultraDense .body { padding:12px 16px 16px; gap:10px; }
+    .ultraDense .sectionTitle { font-size:11.8px; margin-bottom:6px; }
+    .ultraDense .objective { font-size:11.4px; line-height:1.28; padding:8px 10px; margin-bottom:7px; }
+    .ultraDense .bulletGrid, .ultraDense .rightStack { gap:6px; }
+    .ultraDense .bullet { padding:7px 8px; gap:7px; border-radius:11px; }
+    .ultraDense .bullet.dense, .ultraDense .bullet.normal { font-size:10.9px; min-height:36px; }
+    .ultraDense .tick { width:16px; height:16px; font-size:9px; }
+    .ultraDense .card { padding:10px 10px 11px; }
+    .ultraDense .cardTitle { font-size:11.8px; margin-bottom:5px; }
+    .ultraDense .card p, .ultraDense .note { font-size:10.9px; line-height:1.28; }
+    .overflowTight .body { padding:10px 14px 14px; gap:9px; }
+    .overflowTight .headline.short { font-size:36px; }
+    .overflowTight .headline.medium { font-size:31px; }
+    .overflowTight .headline.long { font-size:26px; }
+    .overflowTighter .bullet, .overflowTighter .objective, .overflowTighter .card, .overflowTighter .note { padding-top:6px; padding-bottom:6px; }
+
+    .counter { position:fixed; right:18px; bottom:18px; z-index:48; color:rgba(255,255,255,.76); font-size:11px; font-weight:850; letter-spacing:0; padding:8px 10px; border-radius:999px; background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px); pointer-events:none; }
+    .progress { position:fixed; left:18px; right:18px; bottom:8px; height:3px; z-index:45; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden; pointer-events:none; }
+    .progress span { display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--solar), #e11d48, #14b8a6); }
+
+    .tapZone { position:fixed; top:0; bottom:0; width:14vw; z-index:20; cursor:pointer; }
+    .tapZone.left { left:0; }
+    .tapZone.right { right:0; }
+    .navDock {
+      position:fixed; left:50%; bottom:16px; z-index:50; transform:translateX(-50%);
+      display:flex; align-items:center; gap:10px; padding:8px;
+      border-radius:18px; background:rgba(12,18,28,.72); border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 18px 42px rgba(0,0,0,.24); backdrop-filter:blur(16px);
+      color:#fff;
+    }
+    .iconButton, .overviewButton, .kitButton {
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.10);
+      color:#fff; font-size:22px; line-height:1; cursor:pointer;
+      transition:transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .overviewButton { font-size:18px; }
+    .kitButton { width:auto; min-width:46px; padding:0 11px; font-size:12px; font-weight:900; text-transform:uppercase; }
+    .iconButton:hover, .overviewButton:hover, .kitButton:hover { transform:translateY(-1px); background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.28); }
+    .iconButton:disabled { opacity:.38; cursor:not-allowed; transform:none; }
+    .moduleIndicator {
+      min-width:220px; max-width:360px; display:grid; gap:1px; padding:0 8px;
+      color:rgba(255,255,255,.92);
+    }
+    .moduleIndicator span { font-size:10px; text-transform:uppercase; color:rgba(255,255,255,.62); font-weight:800; }
+    .moduleIndicator strong { font-size:12px; font-weight:850; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .scrim {
+      position:fixed; inset:0; z-index:70; background:rgba(4,8,15,.46); backdrop-filter:blur(5px);
+      opacity:0; pointer-events:none; transition:opacity .18s ease;
+    }
+    .overviewOpen .scrim, .toolkitOpen .scrim { opacity:1; pointer-events:auto; }
+    .overview {
+      position:fixed; top:18px; right:18px; bottom:18px; width:min(420px, calc(100vw - 36px));
+      z-index:80; transform:translateX(calc(100% + 28px)); transition:transform .22s ease;
+      background:rgba(255,255,255,.97); border:1px solid rgba(255,255,255,.72);
+      border-radius:22px; box-shadow:0 28px 70px rgba(0,0,0,.28);
+      display:grid; grid-template-rows:auto auto 1fr; overflow:hidden;
+    }
+    .overviewOpen .overview { transform:translateX(0); }
+    .overviewHeader { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 18px 12px; border-bottom:1px solid var(--line); }
+    .overviewHeader h2 { margin:0; font-size:18px; line-height:1.15; letter-spacing:0; }
+    .overviewHeader p { margin:3px 0 0; color:var(--muted); font-size:12px; line-height:1.3; }
+    .closeButton { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); font-size:22px; cursor:pointer; }
+    .moduleTabs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; padding:12px 14px; border-bottom:1px solid var(--line); }
+    .moduleTab {
+      min-height:34px; border-radius:10px; border:1px solid var(--line); background:#fff; color:#344054;
+      font-size:11px; font-weight:850; cursor:pointer;
+    }
+    .moduleTab.active { color:#fff; background:linear-gradient(135deg, #1f2937, #475569); border-color:transparent; }
+    .overviewList { overflow:auto; padding:14px; display:grid; gap:8px; align-content:start; }
+    .slideJump {
+      width:100%; text-align:left; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ink);
+      padding:11px 12px; display:grid; grid-template-columns:auto 1fr; gap:10px; cursor:pointer;
+      box-shadow:0 4px 12px rgba(15,23,42,.04);
+    }
+    .slideJump:hover { border-color:var(--line-strong); background:#fbfdff; }
+    .slideJump.active { border-color:var(--brand-red); box-shadow:0 0 0 2px rgba(200,23,34,.12); }
+    .slideNumber { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:color-mix(in srgb, var(--soft-bg, #fff7df) 80%, #fff 20%); color:#172033; font-size:12px; font-weight:900; }
+    .slideJump strong { display:block; font-size:13px; line-height:1.2; margin-bottom:3px; }
+    .slideJump span:last-child { color:var(--muted); font-size:11px; line-height:1.25; display:block; }
+    .toolkit {
+      position:fixed; top:18px; left:18px; bottom:18px; width:min(760px, calc(100vw - 36px));
+      z-index:82; transform:translateY(calc(100% + 28px)); transition:transform .24s ease;
+      background:rgba(255,255,255,.98); border:1px solid rgba(255,255,255,.74);
+      border-radius:22px; box-shadow:0 28px 70px rgba(0,0,0,.30);
+      display:grid; grid-template-rows:auto auto 1fr; overflow:hidden;
+    }
+    .toolkitOpen .toolkit { transform:translateY(0); }
+    .toolkitHeader { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 18px 12px; border-bottom:1px solid var(--line); }
+    .toolkitHeader h2 { margin:0; font-size:19px; line-height:1.15; }
+    .toolkitHeader p { margin:4px 0 0; color:var(--muted); font-size:12px; line-height:1.35; }
+    .toolkitTabs { display:flex; gap:7px; padding:12px 14px; border-bottom:1px solid var(--line); overflow:auto; }
+    .toolkitTab {
+      flex:0 0 auto; min-height:34px; border-radius:999px; border:1px solid var(--line); background:#fff;
+      color:#344054; padding:0 12px; font-size:11px; font-weight:850; cursor:pointer;
+    }
+    .toolkitTab.active { color:#fff; background:linear-gradient(135deg, #1f2937, #475569); border-color:transparent; }
+    .toolkitContent { overflow:auto; padding:16px; display:grid; gap:12px; align-content:start; }
+    .toolHero {
+      border-radius:18px; padding:15px; color:#fff;
+      background:linear-gradient(135deg, #172033, #374151);
+      display:grid; gap:6px;
+    }
+    .toolHero h3 { margin:0; font-size:19px; line-height:1.15; }
+    .toolHero p { margin:0; color:rgba(255,255,255,.82); font-size:13px; line-height:1.4; }
+    .toolGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .toolBlock {
+      border:1px solid var(--line); border-radius:16px; background:#fff; padding:13px;
+      box-shadow:0 8px 18px rgba(15,23,42,.045);
+    }
+    .toolBlock.wide { grid-column:1 / -1; }
+    .toolBlock h4 { margin:0 0 8px; font-size:13px; line-height:1.2; color:#101828; }
+    .toolBlock p { margin:0; color:#475467; font-size:12.4px; line-height:1.42; }
+    .toolList { margin:0; padding:0; list-style:none; display:grid; gap:7px; }
+    .toolList li {
+      position:relative; padding-left:18px; color:#334155; font-size:12.4px; line-height:1.36;
+    }
+    .toolList li::before {
+      content:""; position:absolute; left:0; top:.55em; width:7px; height:7px; border-radius:999px;
+      background:linear-gradient(135deg, var(--brand-red), var(--solar));
+    }
+    .miniTable { display:grid; gap:7px; }
+    .miniRow {
+      display:grid; grid-template-columns:minmax(105px,.7fr) 1fr; gap:8px; align-items:start;
+      border:1px solid var(--line); border-radius:12px; padding:8px 9px; background:#fbfcff;
+    }
+    .miniRow strong { font-size:11.8px; color:#111827; }
+    .miniRow span { font-size:11.8px; line-height:1.35; color:#475467; }
+    .scoreGrid { display:grid; grid-template-columns:1.1fr repeat(3,.6fr); gap:1px; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--line); }
+    .scoreGrid div { background:#fff; padding:8px; font-size:11.4px; line-height:1.28; color:#344054; }
+    .scoreGrid .head { background:#f8fafc; font-weight:900; color:#111827; }
+    .scriptLine { padding:10px 11px; border-radius:13px; border:1px dashed var(--line-strong); background:#fffdf7; color:#344054; font-size:12.5px; line-height:1.45; }
+    .toolCallout {
+      border-color:color-mix(in srgb, var(--accent) 34%, #fff 66%);
+      background:linear-gradient(135deg, color-mix(in srgb, var(--soft-bg) 88%, #fff 12%), #fff);
+    }
+    .toolOpenInline {
+      margin-top:10px; min-height:32px; border-radius:10px; border:1px solid transparent;
+      background:linear-gradient(135deg, var(--hero-a), var(--hero-b)); color:#fff;
+      padding:0 12px; font-size:11px; font-weight:900; cursor:pointer;
+    }
+    .srOnly { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    @media (max-width: 1000px) {
+      html, body { overflow-y:auto; overflow-x:hidden; }
+      .viewport { min-height:100vh; height:auto; padding:12px 12px 96px; overflow-x:hidden; }
+      .slide { width:100%; height:auto; min-height:calc(100vh - 104px); grid-template-rows:auto auto; border-radius:18px; }
+      .slide.cover { grid-template-rows:auto; }
+      .body, .coverLayout { grid-template-columns:1fr; }
+      .body { padding:16px; }
+      .hero { padding:18px; min-height:270px; }
+      .heroText { max-width:100%; }
+      .bulletGrid.cols2, .chipGrid { grid-template-columns:1fr; }
+      .headline.short { font-size:36px; }
+      .headline.medium { font-size:32px; }
+      .headline.long { font-size:28px; }
+      .subhead { font-size:15px; }
+      .logoWrap img { width:98px; }
+      .coverLayout { padding:22px; gap:18px; }
+      .navDock { width:calc(100vw - 24px); justify-content:space-between; bottom:18px; }
+      .moduleIndicator { min-width:0; max-width:none; flex:1; }
+      .counter { right:14px; bottom:68px; }
+      .progress { left:12px; right:12px; bottom:8px; }
+      .tapZone { display:none; }
+      .moduleTabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .toolkit { left:12px; right:12px; top:12px; bottom:12px; width:auto; border-radius:18px; }
+      .toolkitTabs { flex-wrap:wrap; overflow:visible; }
+      .toolkitTab { flex:1 1 96px; }
+      .toolGrid { grid-template-columns:1fr; }
+      .miniRow { grid-template-columns:1fr; }
+      .scoreGrid { grid-template-columns:150px repeat(3,112px); overflow-x:auto; overflow-y:hidden; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tapZone left" id="prevZone" aria-label="Anterior"></div>
+  <div class="tapZone right" id="nextZone" aria-label="Siguiente"></div>
+  <div class="viewport"><article class="slide" id="slide"></article></div>
+  <div class="scrim" id="scrim"></div>
+  <section class="overview" id="overviewPanel" aria-hidden="true">
+    <header class="overviewHeader">
+      <div>
+        <h2>Índice del curso</h2>
+        <p>78 láminas organizadas por módulo</p>
+      </div>
+      <button class="closeButton" id="closeOverview" type="button" aria-label="Cerrar índice">×</button>
+    </header>
+    <div class="moduleTabs" id="moduleTabs"></div>
+    <div class="overviewList" id="overviewList"></div>
+  </section>
+  <section class="toolkit" id="toolkitPanel" aria-hidden="true">
+    <header class="toolkitHeader">
+      <div>
+        <h2>Kit práctico del curso</h2>
+        <p>Plantillas, matriz, caso guía, checklists y guiones para trabajar en clase.</p>
+      </div>
+      <button class="closeButton" id="closeToolkit" type="button" aria-label="Cerrar kit">×</button>
+    </header>
+    <div class="toolkitTabs" id="toolkitTabs"></div>
+    <div class="toolkitContent" id="toolkitContent"></div>
+  </section>
+  <nav class="navDock" aria-label="Controles de presentación">
+    <button class="iconButton" id="prevButton" type="button" aria-label="Anterior" title="Anterior">‹</button>
+    <button class="overviewButton" id="overviewButton" type="button" aria-label="Ver índice" title="Ver índice">☰</button>
+    <button class="kitButton" id="toolkitButton" type="button" aria-label="Abrir kit práctico" title="Kit práctico">Kit</button>
+    <div class="moduleIndicator" id="moduleIndicator"></div>
+    <button class="iconButton" id="nextButton" type="button" aria-label="Siguiente" title="Siguiente">›</button>
+  </nav>
+  <div class="counter" id="counter">1 / 78</div>
+  <div class="progress"><span id="progressFill"></span></div>
+
+  <script>
+    const logo = "data:image/png;base64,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";
+    const slides = [{"id": 1, "module": 1, "title": "Portada del módulo", "headline": "Fundamentos de Energía Solar para Ventas Consultivas", "purpose": "Abrir el bloque técnico-comercial y ubicar al alumno en el rol de asesor solar profesional.", "bullets": ["Base técnica esencial para vender con seguridad.", "Lenguaje simple para explicar sistemas solares a clientes reales.", "Enfoque comercial: vender ahorro, confianza y solución energética."], "activity": "Pregunta inicial: ¿qué creen que realmente compra un cliente cuando invierte en energía solar?"}, {"id": 2, "module": 1, "title": "Objetivo del módulo", "headline": "Lo que debe dominar un asesor solar antes de vender", "purpose": "Presentar las competencias básicas que se espera que el alumno adquiera.", "bullets": ["Explicar qué es un sistema fotovoltaico.", "Diferenciar potencia, energía y producción.", "Reconocer componentes principales del sistema.", "Identificar factores que afectan la producción.", "Hablar con clientes usando explicaciones claras y honestas."], "activity": "Cada alumno escribe una meta personal del módulo en una frase."}, {"id": 3, "module": 1, "title": "De vendedor a consultor energético", "headline": "El asesor solar no vende paneles: diagnostica necesidades", "purpose": "Cambiar la mentalidad del alumno de vendedor de producto a consultor de solución.", "bullets": ["Un vendedor ofrece equipos; un consultor analiza consumo.", "El cliente compra ahorro, control y tranquilidad energética.", "La confianza se gana explicando con claridad.", "El asesor debe saber cuándo decir: esto lo validará ingeniería."], "activity": "Convertir la frase “le vendo 10 paneles” en una frase consultiva."}, {"id": 4, "module": 1, "title": "Qué es la energía solar fotovoltaica", "headline": "La luz del sol convertida en electricidad útil", "purpose": "Explicar el concepto de manera simple, sin entrar en física compleja.", "bullets": ["Los paneles captan radiación solar.", "Esa radiación se convierte en electricidad en corriente directa.", "El inversor convierte esa energía para uso en casa, comercio o industria.", "La energía producida ayuda a reducir lo que se compra a CFE."], "example": "Sol → Panel solar → Inversor → Cargas del cliente → Red CFE."}, {"id": 5, "module": 1, "title": "Oportunidad comercial en México", "headline": "La energía solar responde a un dolor real: recibos altos", "purpose": "Dar contexto comercial sin alargar demasiado este subtema.", "bullets": ["El consumo eléctrico crece en casas, negocios e industrias.", "El aire acondicionado y refrigeración elevan la factura en muchas regiones.", "Los clientes buscan ahorro, control y protección ante aumentos de consumo.", "El asesor debe conectar la tecnología con el beneficio económico."], "activity": "Pedir 3 ejemplos de clientes con recibos altos en su zona."}, {"id": 6, "module": 1, "title": "Tipos de clientes solares", "headline": "Residencial, comercial e industrial", "purpose": "Distinguir los tres perfiles principales que verá el asesor.", "bullets": ["Residencial: busca reducir recibo y mejorar control del gasto.", "Comercial: busca bajar costos operativos y proteger rentabilidad.", "Industrial: requiere mayor análisis técnico, demanda y validación especializada.", "Cada cliente requiere lenguaje, propuesta y nivel de análisis diferente."], "activity": "Clasificar 5 ejemplos de clientes: casa, tienda, taller, escuela, planta."}, {"id": 7, "module": 1, "title": "Conceptos eléctricos básicos", "headline": "Voltaje, corriente y potencia en lenguaje de ventas", "purpose": "Introducir conceptos mínimos necesarios para no confundir al cliente.", "bullets": ["Voltaje: presión eléctrica del sistema.", "Corriente: flujo eléctrico que circula.", "Potencia: capacidad instantánea de trabajo.", "El asesor no necesita hacerlo complicado, pero sí debe entenderlo bien."], "example": "Un equipo más grande requiere más potencia; un equipo encendido más tiempo consume más energía."}, {"id": 8, "module": 1, "title": "Watt, kilowatt y kilowatt-hora", "headline": "kW no es lo mismo que kWh", "purpose": "Corregir una confusión común en ventas solares.", "bullets": ["Watt: unidad de potencia.", "kW: 1,000 watts de potencia.", "kWh: energía usada o producida durante el tiempo.", "kWp o kW instalado: tamaño nominal del sistema solar.", "El cliente paga energía consumida: kWh."], "example": "Un minisplit de 1 kW encendido 8 horas consume aproximadamente 8 kWh."}, {"id": 9, "module": 1, "title": "Cómo explicarle al cliente la energía que paga", "headline": "El recibo cobra consumo, no solo tamaño de equipos", "purpose": "Entrenar una explicación sencilla para clientes.", "bullets": ["kW: tamaño o fuerza del equipo.", "kWh: energía consumida y cobrada.", "kW instalado: tamaño del sistema solar.", "La meta comercial es reducir los kWh que el cliente compra a CFE."], "activity": "Cada alumno explica kW vs kWh en 30 segundos como si estuviera frente a un cliente."}, {"id": 10, "module": 1, "title": "Cómo funciona un sistema fotovoltaico", "headline": "Del sol a la energía útil", "purpose": "Explicar el funcionamiento general del sistema.", "bullets": ["El sol emite radiación aprovechable.", "El panel convierte luz en electricidad DC.", "El inversor transforma DC en AC.", "La energía se consume en el sitio y reduce consumo de red.", "Cuando no hay suficiente producción, se toma energía de CFE."], "example": "Día soleado: el sistema produce y cubre parte del consumo. Noche: el cliente usa red de CFE."}, {"id": 11, "module": 1, "title": "Flujo básico de energía", "headline": "Sol → Panel → Inversor → Cliente → CFE", "purpose": "Ordenar visualmente el recorrido de la energía.", "bullets": ["El panel genera corriente directa.", "El inversor convierte la energía a corriente alterna.", "La casa, comercio o industria usa esa energía.", "La red de CFE complementa cuando el sistema no cubre la demanda.", "La medición permite registrar consumos y excedentes según el esquema aplicable."], "activity": "El alumno dibuja el flujo básico en una hoja y lo explica en voz alta."}, {"id": 12, "module": 1, "title": "Excedentes y falta de sol", "headline": "Qué pasa cuando produce de más o cuando no produce", "purpose": "Preparar al asesor para explicar dudas comunes del cliente.", "bullets": ["Si el sistema produce más que el consumo instantáneo, puede existir excedente hacia red según condiciones del proyecto.", "Cuando no hay sol, el sistema interconectado no genera energía.", "El cliente sigue tomando energía de la red cuando la producción solar no alcanza.", "La compensación depende del esquema y trámite aplicable."], "example": "Un negocio que consume de día aprovecha mejor la producción instantánea que uno que consume principalmente de noche."}, {"id": 13, "module": 1, "title": "Hora solar pico", "headline": "La herramienta comercial para estimar producción", "purpose": "Introducir HSP como concepto de estimación simple.", "bullets": ["No todas las horas con sol producen igual.", "La hora solar pico resume la radiación útil del día.", "Sirve para hacer estimaciones preliminares.", "No es una garantía exacta de producción diaria."], "example": "Sistema 5 kW × 5 HSP × 80% = 20 kWh aproximados por día."}, {"id": 14, "module": 1, "title": "Factores que afectan la producción", "headline": "La producción solar cambia por condiciones reales", "purpose": "Aterrizar por qué la producción es estimada y no fija.", "bullets": ["Ubicación geográfica.", "Orientación e inclinación.", "Temperatura.", "Sombras.", "Suciedad en paneles.", "Calidad de instalación.", "Variación verano/invierno."], "activity": "Mostrar una foto de techo y pedir que identifiquen riesgos de producción."}, {"id": 15, "module": 1, "title": "Tipos de paneles solares", "headline": "Lo básico que debe saber el asesor", "purpose": "Explicar tipos de panel sin hacerlo técnico.", "bullets": ["Monocristalino: tecnología común actual, buen desempeño.", "Policristalino: tecnología más antigua, menos común en proyectos nuevos.", "Monofacial: capta principalmente por la cara frontal.", "Bifacial: puede aprovechar radiación por ambos lados en condiciones adecuadas."], "example": "Un panel bifacial puede tener sentido cuando hay superficie reflectiva y diseño adecuado."}, {"id": 16, "module": 1, "title": "Watts del panel y garantías", "headline": "Qué significan 550 W, 605 W o 625 W", "purpose": "Preparar al asesor para explicar potencia y garantías de panel.", "bullets": ["Los watts indican potencia nominal bajo condiciones de prueba.", "Un panel no produce su potencia máxima todo el día.", "Potencias comunes cambian con la evolución del mercado.", "Garantía de producto: cubre defectos del panel.", "Garantía de producción: respalda degradación esperada en el tiempo."], "example": "10 paneles de 605 W = 6.05 kW instalados. 12 paneles de 500 W = 6.0 kW instalados."}, {"id": 17, "module": 1, "title": "Tipos de sistemas solares", "headline": "Interconectado, híbrido, microinversores y cero exportación", "purpose": "Dar visión general de los sistemas que se explicarán al cliente.", "bullets": ["Interconectado a CFE: enfoque principal en ahorro de recibo.", "Híbrido: se menciona de forma general, sin profundizar en baterías.", "Inversor central/string: concentra la conversión de energía.", "Microinversores: conversión distribuida por panel o grupo de paneles.", "Cero exportación: limita o controla la inyección de excedentes."], "activity": "Identificar qué sistema mencionarían para una casa, una tienda y una nave pequeña."}, {"id": 18, "module": 1, "title": "Componentes principales del sistema", "headline": "Un sistema profesional no son solo paneles", "purpose": "Cerrar el módulo mostrando el sistema completo.", "bullets": ["Paneles solares.", "Inversor o microinversores.", "Estructura de montaje.", "Protecciones eléctricas.", "Cableado y canalización.", "Sistema de monitoreo.", "Medidor bidireccional.", "Centro de carga.", "Sistema de tierra física."], "activity": "El alumno explica en 2 minutos cómo funciona un sistema solar y qué componentes incluye."}, {"id": 19, "module": 2, "title": "Portada del módulo", "headline": "Análisis del Cliente", "purpose": "Iniciar el bloque de diagnóstico con base en el recibo de CFE.", "bullets": ["El recibo como radiografía energética.", "Tarifas, consumos, promedios y oportunidad comercial.", "Visita técnica y clasificación del prospecto."], "activity": "Pregunta: ¿qué dato del recibo creen que más influye en la propuesta?"}, {"id": 20, "module": 2, "title": "Objetivo del módulo", "headline": "Aprender a diagnosticar antes de cotizar", "purpose": "Definir el resultado esperado del módulo.", "bullets": ["Leer los datos principales del recibo de CFE.", "Identificar tarifa y comportamiento de consumo.", "Calcular promedio mensual y consumo anual.", "Detectar oportunidad comercial.", "Determinar si el cliente es viable, requiere visita o debe escalar a ingeniería."]}, {"id": 21, "module": 2, "title": "El asesor como diagnosticador", "headline": "Antes de vender, hay que entender el consumo", "purpose": "Resumir el rol del asesor en el análisis inicial.", "bullets": ["No se debe cotizar sin analizar.", "El asesor identifica tarifa, consumo, monto y oportunidad.", "El análisis evita propuestas mal dimensionadas.", "El asesor es el primer filtro antes de ingeniería."], "example": "Un cliente pide “8 paneles”, pero su recibo puede indicar que necesita 4, 12 o que no es buen candidato."}, {"id": 22, "module": 2, "title": "Por qué no se cotiza sin recibo", "headline": "Sin datos reales, la propuesta es una suposición", "purpose": "Justificar el recibo como requisito comercial.", "bullets": ["El recibo muestra consumo real facturado.", "Permite identificar tarifa y comportamiento histórico.", "Ayuda a calcular ahorro y tamaño preliminar.", "Reduce errores y falsas expectativas.", "Da profesionalismo al proceso de venta."], "activity": "Construir una frase para pedir el recibo al cliente."}, {"id": 23, "module": 2, "title": "Partes principales del recibo CFE", "headline": "Datos que el asesor debe localizar rápido", "purpose": "Mostrar la información base del recibo.", "bullets": ["Nombre del titular.", "Dirección del servicio.", "Número de servicio / RPU.", "Tarifa.", "Periodo facturado.", "Consumo en kWh.", "Historial de consumo.", "Importe total."], "activity": "Los alumnos marcan estos datos en una copia de recibo."}, {"id": 24, "module": 2, "title": "Tarifa, periodo y consumo", "headline": "Tres datos que cambian toda la lectura comercial", "purpose": "Profundizar en los campos más importantes.", "bullets": ["Tarifa: define cómo se cobra la energía.", "Periodo facturado: indica si el recibo es mensual o bimestral según el caso.", "Consumo kWh: energía usada en el periodo.", "Importe total: monto pagado o a pagar.", "El asesor debe revisar si el periodo analizado representa el consumo normal."], "example": "Un recibo alto de verano no siempre representa el promedio anual."}, {"id": 25, "module": 2, "title": "Historial de consumo mes por mes", "headline": "El comportamiento real está en la historia del recibo", "purpose": "Explicar cómo analizar el consumo mensual o bimestral.", "bullets": ["Identificar meses altos y bajos.", "Separar comportamiento de verano e invierno.", "Detectar consumo estable, estacional o creciente.", "Evitar diseñar solo con un mes aislado.", "Usar el historial para justificar el tamaño del sistema."], "activity": "En un recibo simulado, identificar los tres meses de mayor consumo."}, {"id": 26, "module": 2, "title": "Promedio mensual y consumo anual", "headline": "Del recibo al dato base de dimensionamiento", "purpose": "Mostrar los cálculos básicos que debe dominar el asesor.", "bullets": ["Sumar consumos del historial.", "Calcular promedio mensual.", "Estimar consumo anual.", "Comparar consumo contra monto pagado.", "Preparar información para predimensionamiento."], "example": "Consumo anual: 18,000 kWh. Promedio mensual: 1,500 kWh."}, {"id": 27, "module": 2, "title": "Convertir el recibo en oportunidad comercial", "headline": "El recibo no solo informa: abre la venta", "purpose": "Transformar datos en argumentos comerciales.", "bullets": ["Alto consumo = oportunidad de ahorro.", "Tarifa alta = retorno más atractivo.", "Consumo estacional = explicación clara de variación mensual.", "Monto elevado = dolor económico evidente.", "Historial creciente = oportunidad de anticiparse a futuros recibos."], "activity": "Determinar si un recibo representa oportunidad alta, media o baja."}, {"id": 28, "module": 2, "title": "Tarifas residenciales", "headline": "No todas las casas pagan igual la energía", "purpose": "Explicar tarifas domésticas de forma comercial.", "bullets": ["Tarifas domésticas: 1, 1A, 1B, 1C, 1D, 1E y 1F.", "La tarifa depende de la zona y condiciones climáticas aplicables.", "El costo de energía cambia según tarifa y nivel de consumo.", "El asesor debe identificar si el cliente está subsidiado o en tarifa de alto costo."]}, {"id": 29, "module": 2, "title": "Tarifa DAC", "headline": "Una gran oportunidad comercial en residencial", "purpose": "Explicar por qué DAC es relevante para ventas solares.", "bullets": ["DAC significa tarifa doméstica de alto consumo.", "Generalmente implica un costo de energía más alto.", "Puede mejorar la rentabilidad de un sistema solar.", "El asesor debe detectarla de inmediato en el recibo.", "La conversación debe enfocarse en ahorro y recuperación de inversión."], "activity": "Comparar dos clientes: uno con bajo consumo y otro en DAC. ¿A quién priorizar?"}, {"id": 30, "module": 2, "title": "Tarifas comerciales", "headline": "PDBT, GDBT, GDMTH y GDMTO / GMTO", "purpose": "Presentar tarifas comerciales clave que el asesor debe reconocer.", "bullets": ["PDBT: pequeña demanda en baja tensión.", "GDBT: gran demanda en baja tensión.", "GDMTH: gran demanda en media tensión horaria.", "GDMTO / GMTO: gran demanda en media tensión ordinaria.", "Cada tarifa requiere análisis cuidadoso antes de cotizar."]}, {"id": 31, "module": 2, "title": "Consumo vs demanda", "headline": "En negocios no basta ver kWh", "purpose": "Explicar diferencia comercial entre energía y demanda.", "bullets": ["Consumo: energía usada durante el periodo, medida en kWh.", "Demanda: potencia máxima requerida en un momento, medida en kW.", "Algunos recibos comerciales incluyen cargos relacionados con demanda.", "Un sistema solar reduce energía, pero la demanda requiere análisis especial.", "Los negocios deben revisarse con mayor cuidado."], "example": "Una fábrica puede consumir mucho y además tener picos de demanda que afectan el recibo."}, {"id": 32, "module": 2, "title": "Validaciones especiales en proyectos comerciales", "headline": "Cuándo tener cuidado antes de prometer", "purpose": "Introducir el criterio de escalamiento a ingeniería y UVIE cuando aplique.", "bullets": ["Lugares de concentración pública pueden requerir revisión especial.", "Proyectos en media tensión requieren mayor análisis técnico.", "Instalaciones comerciales pueden tener condiciones eléctricas particulares.", "La Unidad de Verificación puede ser necesaria según el tipo de proyecto y normativa aplicable.", "El asesor debe escalar antes de cerrar compromisos técnicos."], "activity": "Identificar casos que se escalan: escuela, tienda pequeña, nave industrial, casa residencial."}, {"id": 33, "module": 2, "title": "Perfil energético basado en recibo", "headline": "El historial muestra cómo consume el cliente", "purpose": "Analizar perfil únicamente con recibo de luz.", "bullets": ["Consumo promedio mensual.", "Meses pico.", "Meses bajos.", "Variación verano/invierno.", "Consumo estable o estacional.", "Tendencia creciente o decreciente.", "Nivel de oportunidad comercial."], "example": "Si el consumo sube fuerte en verano, probablemente el aire acondicionado influye, aunque la base del análisis sea el recibo."}, {"id": 34, "module": 2, "title": "Entrevista consultiva: planes futuros", "headline": "El recibo dice el presente; el cliente revela lo que viene", "purpose": "Ajustar el diagnóstico con información futura relevante.", "bullets": ["Confirmar si el recibo representa el consumo actual.", "Preguntar si agregará aires acondicionados o minisplits.", "Preguntar por ampliaciones, equipos nuevos o crecimiento del negocio.", "Detectar presupuesto y necesidad de financiamiento.", "Confirmar si alguien más participa en la decisión.", "Definir siguiente paso: visita, cotización o validación."], "example": "¿Este consumo se va a mantener igual o tiene pensado agregar más equipos en los próximos meses?"}, {"id": 35, "module": 2, "title": "Visita técnica", "headline": "Confirmar que lo viable en recibo también es viable en sitio", "purpose": "Presentar la visita como parte esencial del proceso profesional.", "bullets": ["Revisión de techo y espacio disponible.", "Orientación e inclinación.", "Sombras y obstáculos.", "Estructura existente.", "Centro de carga y medidor.", "Acometida y canalizaciones posibles.", "Accesos y condiciones de seguridad."]}, {"id": 36, "module": 2, "title": "Checklist básico de visita técnica", "headline": "La información que debe regresar a ingeniería", "purpose": "Dar una guía operativa para levantamientos.", "bullets": ["Fotos del medidor y centro de carga.", "Fotos generales del techo.", "Medidas aproximadas del área útil.", "Identificación de sombras y obstáculos.", "Ruta posible de canalización.", "Tipo de techo o superficie.", "Observaciones de seguridad y acceso.", "Comentarios del cliente sobre necesidades futuras."], "activity": "Armar una lista de fotos obligatorias para instaladores o asesores."}, {"id": 37, "module": 2, "title": "Clasificación del cliente", "headline": "No todos los prospectos deben tratarse igual", "purpose": "Crear criterio para priorizar oportunidades.", "bullets": ["Cliente viable.", "Cliente no viable por ahora.", "Cliente que requiere ingeniería especial.", "Cliente con alta oportunidad comercial.", "Cliente con baja oportunidad comercial.", "Cliente que requiere financiamiento.", "Cliente que debe priorizarse."], "example": "Viable + alto consumo + urgencia + presupuesto = seguimiento inmediato."}, {"id": 38, "module": 2, "title": "Ejercicio práctico: análisis de recibo", "headline": "Del dato técnico a la oportunidad comercial", "purpose": "Practicar lo aprendido con un caso guiado.", "bullets": ["Identificar tarifa.", "Identificar periodo facturado.", "Registrar consumo del periodo.", "Calcular promedio mensual.", "Estimar consumo anual.", "Detectar meses altos y bajos.", "Clasificar oportunidad: alta, media o baja."], "activity": "Formato de trabajo: tarifa, consumo mensual, consumo anual, oportunidad y siguiente paso."}, {"id": 39, "module": 2, "title": "Cierre del módulo", "headline": "El análisis correcto evita ventas débiles", "purpose": "Resumir aprendizajes clave antes de pasar a diseño.", "bullets": ["El recibo es la base del diagnóstico.", "La tarifa cambia la oportunidad comercial.", "El historial muestra el comportamiento real del cliente.", "La visita técnica valida condiciones físicas.", "La clasificación ayuda a priorizar prospectos.", "Los casos especiales se escalan a ingeniería."]}, {"id": 40, "module": 3, "title": "Portada del módulo", "headline": "Diseño del Proyecto", "purpose": "Iniciar el bloque de predimensionamiento comercial.", "bullets": ["Del recibo al sistema recomendado.", "Predimensionamiento con consumo promedio y análisis mes con mes.", "Recomendaciones generales de inversores y microinversores.", "Presentación clara del presupuesto final."]}, {"id": 41, "module": 3, "title": "Objetivo del módulo", "headline": "Convertir el análisis en una propuesta lógica", "purpose": "Definir el resultado esperado del diseño comercial.", "bullets": ["Realizar un predimensionamiento con base en recibo.", "Entender la diferencia entre diseño comercial y técnico final.", "Analizar consumo y producción mes con mes.", "Identificar cuándo usar microinversores o inversor central como recomendación general.", "Presentar el presupuesto final con claridad."]}, {"id": 42, "module": 3, "title": "Diseño comercial vs diseño técnico final", "headline": "El asesor predimensiona; ingeniería valida", "purpose": "Separar responsabilidades para evitar promesas incorrectas.", "bullets": ["Diseño comercial: estimación preliminar basada en consumo, tarifa y objetivo de ahorro.", "Diseño técnico final: validación eléctrica, estructural y normativa.", "El asesor puede calcular tamaño preliminar y producción estimada.", "Ingeniería define configuración final, protecciones, estructura y viabilidad técnica."], "example": "El asesor puede sugerir 12 paneles; ingeniería confirma si caben, cómo se conectan y qué protecciones requieren."}, {"id": 43, "module": 3, "title": "Qué puede calcular el asesor y qué valida ingeniería", "headline": "Responsabilidades claras en el proceso", "purpose": "Dar límites prácticos al asesor.", "bullets": ["El asesor calcula: consumo mensual, consumo anual, porcentaje de cobertura y sistema preliminar.", "El asesor identifica: tarifa, oportunidad y necesidad de visita técnica.", "Ingeniería valida: espacio, sombras, interconexión, protecciones y configuración eléctrica.", "Ingeniería revisa: centro de carga, acometida, canalización y casos especiales."]}, {"id": 44, "module": 3, "title": "Datos necesarios para predimensionar", "headline": "Sin datos, no hay diseño profesional", "purpose": "Listar la información mínima antes de calcular.", "bullets": ["Recibo de CFE completo.", "Historial de consumo mensual o bimestral.", "Tarifa.", "Promedio mensual.", "Consumo anual estimado.", "Ubicación del proyecto.", "Espacio disponible preliminar.", "Tipo de servicio y observaciones del sitio."]}, {"id": 45, "module": 3, "title": "Análisis del recibo como base del diseño", "headline": "El sistema se diseña contra consumo real", "purpose": "Reafirmar que el dimensionamiento parte del recibo.", "bullets": ["Tomar el historial de consumo.", "Identificar consumo total anual.", "Calcular promedio mensual.", "Revisar meses de mayor consumo.", "Determinar una meta preliminar de generación.", "Evitar calcular por ocurrencia o por cantidad de paneles solicitada por el cliente."]}, {"id": 46, "module": 3, "title": "Cálculo preliminar con promedio mensual", "headline": "Del consumo promedio a la generación objetivo", "purpose": "Mostrar una forma simple de cálculo inicial.", "bullets": ["Calcular promedio mensual del recibo.", "Definir generación mensual objetivo.", "Estimar producción por panel o por kWp según zona.", "Calcular cantidad preliminar de paneles.", "Ajustar por espacio, presupuesto y validación técnica."], "example": "Si el cliente consume 1,500 kWh/mes y se busca cubrir cerca del 50%, la meta preliminar es 750 kWh/mes."}, {"id": 47, "module": 3, "title": "Análisis mes con mes: consumo vs producción", "headline": "La propuesta se entiende mejor cuando se ve mes por mes", "purpose": "Explicar la comparación mensual entre consumo y producción estimada.", "bullets": ["Crear tabla mensual de consumo del recibo.", "Crear tabla mensual de producción esperada.", "Comparar consumo contra producción.", "Identificar meses donde el sistema cubre más o menos.", "Explicar variación mensual al cliente.", "Evitar expectativas falsas de ahorro fijo todos los meses."], "activity": "Llenar una tabla mensual con consumo y producción estimada."}, {"id": 48, "module": 3, "title": "Ejemplo práctico de dimensionamiento", "headline": "Recibo → promedio → producción objetivo → sistema preliminar", "purpose": "Resolver un caso completo en clase.", "bullets": ["Cliente con consumo promedio: 1,500 kWh/mes.", "Meta de cobertura aproximada: 50%.", "Generación objetivo: 750 kWh/mes.", "Se estima producción mensual por panel según zona y condiciones.", "Se calcula cantidad preliminar de paneles.", "Se valida con espacio, sombras, tarifa y presupuesto."], "activity": "Calcular cuántos paneles proponer usando una producción mensual supuesta por panel."}, {"id": 49, "module": 3, "title": "Inversor central vs microinversores", "headline": "Recomendaciones generales, no recetas absolutas", "purpose": "Comparar tecnologías de forma comercial.", "bullets": ["Microinversores: flexibilidad, crecimiento modular y buen manejo en ciertos casos con sombras parciales.", "Microinversores: útiles en proyectos residenciales y comerciales pequeños con expansión por bloques.", "Inversor central/string: conveniente en proyectos más grandes o con áreas limpias y ordenadas.", "Inversor central/string: puede ser más compacto y competitivo en ciertos escenarios.", "La decisión final debe validarse por ingeniería."], "example": "Casa con varios techos y sombras parciales: puede favorecer microinversores. Nave con techo amplio y limpio: puede favorecer string."}, {"id": 50, "module": 3, "title": "Cómo presentar el presupuesto final", "headline": "La cotización debe explicar por qué la solución tiene sentido", "purpose": "Entrenar la presentación comercial del presupuesto.", "bullets": ["Explicar cantidad de paneles y potencia instalada.", "Presentar producción estimada.", "Mostrar porcentaje aproximado de ahorro o cobertura.", "Aclarar supuestos de producción.", "Explicar equipos principales, instalación, monitoreo y trámite CFE.", "Mencionar garantías de manera clara.", "Justificar el precio con valor, no solo con materiales."], "activity": "Simulación: presentar un presupuesto en 2 minutos a un cliente."}, {"id": 51, "module": 3, "title": "Cierre técnico-comercial", "headline": "Del presupuesto al siguiente paso", "purpose": "Cerrar los tres módulos con una ruta clara de acción.", "bullets": ["Confirmar que el cliente entendió la propuesta.", "Resolver dudas sobre producción, ahorro y garantías.", "Explicar que la producción es estimada y depende de condiciones reales.", "Definir siguiente paso: visita técnica, validación final, firma o anticipo.", "Coordinar fecha tentativa de instalación cuando aplique.", "Escalar a ingeniería si existe condición especial."], "activity": "Evaluación final: analizar un recibo, proponer sistema preliminar y presentar el presupuesto al grupo."}, {"id": 52, "module": 4, "title": "Portada del módulo", "headline": "Ventas, Objeciones, Dudas, Visita Técnica y Cierre", "purpose": "Abrir el módulo comercial y conectar el análisis técnico con la capacidad de cerrar ventas profesionales.", "bullets": ["Curso VIP Ventas de Sistemas Solares.", "Módulo 4: entrenamiento comercial aplicado.", "Instructor: Brayan Mora.", "Duración: 4 horas.", "Enfoque: conversación, propuesta, dudas, objeciones, visita técnica, seguimiento y cierre."], "activity": "Pregunta inicial: ¿qué parte de la venta solar se les dificulta más: pedir recibo, explicar precio, manejar objeciones o cerrar?"}, {"id": 53, "module": 4, "title": "Objetivo del módulo", "headline": "Convertir el análisis solar en una venta profesional", "purpose": "Definir qué habilidades comerciales debe dominar el participante al finalizar el módulo.", "bullets": ["Conducir una conversación comercial solar.", "Pedir el recibo CFE de forma profesional.", "Presentar una cotización con orden y claridad.", "Responder dudas frecuentes del cliente.", "Manejar objeciones sin discutir.", "Usar la visita técnica como herramienta de confianza.", "Dar seguimiento sin parecer insistente.", "Cerrar el siguiente paso de forma natural."], "activity": "Cada alumno escribe una situación comercial real que quiera aprender a manejar mejor."}, {"id": 54, "module": 4, "title": "Mentalidad de venta consultiva", "headline": "Vender solar no es vender un producto común", "purpose": "Cambiar la mentalidad de venta de producto por una venta basada en diagnóstico, confianza y valor.", "bullets": ["Una venta solar combina diagnóstico, educación y seguimiento.", "El cliente no siempre entiende energía solar.", "El asesor debe ayudarle a tomar una decisión informada.", "La confianza se construye desde el primer contacto.", "No gana quien más presiona, gana quien mejor guía al cliente."], "activity": "Convertir una frase de vendedor tradicional en una frase de consultor solar."}, {"id": 55, "module": 4, "title": "El cliente no compra paneles, compra solución", "headline": "Habla menos de paneles y más del problema que vas a resolver", "purpose": "Enseñar al asesor a conectar la propuesta con el dolor real del cliente.", "bullets": ["El cliente puede estar comprando ahorro en su recibo.", "También puede buscar control de su gasto eléctrico.", "Un negocio busca reducir costos operativos.", "Una casa busca tranquilidad ante futuros aumentos.", "La instalación segura y el respaldo profesional también son parte del valor."], "example": "Un cliente que dice “quiero paneles” puede estar diciendo realmente: “estoy cansado de pagar recibos altos”."}, {"id": 56, "module": 4, "title": "Proceso comercial completo", "headline": "El camino de una venta solar profesional", "purpose": "Ordenar el proceso comercial desde el primer contacto hasta la instalación y postventa.", "bullets": ["Entrada del prospecto.", "Primer contacto.", "Solicitud del recibo.", "Análisis del cliente.", "Validación de oportunidad.", "Visita técnica, si aplica.", "Elaboración y explicación de propuesta.", "Seguimiento, cierre, anticipo e instalación.", "Postventa y referidos."], "example": "Lead → Recibo → Análisis → Visita → Cotización → Seguimiento → Cierre."}, {"id": 57, "module": 4, "title": "Primer contacto con el prospecto", "headline": "La primera respuesta define la confianza", "purpose": "Mostrar cómo abrir la conversación de manera profesional y llevarla al diagnóstico.", "bullets": ["Responder rápido.", "Presentarse con claridad.", "Ser amable, pero directo.", "Evitar saturar con información técnica.", "Entender qué necesita el cliente.", "Llevar la conversación al recibo CFE.", "Definir el siguiente paso."], "example": "Hola, mucho gusto. Claro que sí le podemos apoyar. Para hacerle una propuesta real y no venderle de más ni de menos, lo primero sería revisar su recibo de luz.", "activity": "Simular respuesta a un cliente que solo pregunta: ¿cuánto cuestan los paneles?"}, {"id": 58, "module": 4, "title": "Cómo pedir el recibo CFE", "headline": "El recibo es el punto de partida", "purpose": "Dar al asesor argumentos claros para solicitar el recibo sin incomodar al cliente.", "bullets": ["El recibo muestra el consumo real.", "Permite identificar tarifa.", "Ayuda a estimar ahorro.", "Evita cotizar a ciegas.", "Da profesionalismo al proceso.", "Protege al cliente de una mala recomendación."], "example": "Para hacerle una propuesta bien calculada, necesitamos revisar su recibo de CFE. Así podemos saber cuántos paneles realmente le convienen y cuánto podría ahorrar.", "activity": "Redactar tres versiones para pedir el recibo: formal, WhatsApp y llamada."}, {"id": 59, "module": 4, "title": "Calificación inicial del prospecto", "headline": "No todos los prospectos están en la misma etapa", "purpose": "Enseñar a identificar rápidamente el tipo de prospecto y la acción comercial adecuada.", "bullets": ["Tipo de cliente: residencial, comercial o industrial.", "Si ya tiene recibo disponible.", "Si busca ahorro o solo compara precios.", "Si tiene urgencia.", "Si cuenta con presupuesto o requiere financiamiento.", "Si la decisión depende de alguien más.", "Si requiere visita técnica o validación de ingeniería."], "example": "Tiene recibo + alto consumo + urgencia = analizar y cotizar con prioridad."}, {"id": 60, "module": 4, "title": "Cómo presentar una propuesta solar", "headline": "La cotización no se manda; se presenta", "purpose": "Enseñar el orden correcto para explicar una cotización y evitar que el cliente solo compare precio.", "bullets": ["Consumo actual del cliente.", "Problema u oportunidad detectada.", "Sistema recomendado.", "Producción estimada.", "Ahorro aproximado.", "Qué incluye el proyecto.", "Garantías, trámite CFE, inversión y siguiente paso."], "activity": "Presentar una cotización simulada en 2 minutos siguiendo este orden."}, {"id": 61, "module": 4, "title": "Orden correcto para explicar la cotización", "headline": "Primero se construye valor, después se presenta el precio", "purpose": "Dar una estructura verbal clara para explicar propuestas solares.", "bullets": ["Esto es lo que consume.", "Esta es la oportunidad de ahorro.", "Este es el sistema recomendado.", "Esto produciría aproximadamente.", "Esto incluye instalación, trámite, monitoreo y garantías.", "Esta es la inversión.", "El siguiente paso sería..."], "example": "Con base en su recibo, su consumo promedio es de 1,500 kWh mensuales. Por eso recomendamos un sistema que pueda ayudarle a cubrir una parte importante de ese consumo."}, {"id": 62, "module": 4, "title": "Cómo justificar el precio con valor", "headline": "El precio se defiende con valor, no con descuento", "purpose": "Preparar al asesor para explicar el precio como una solución completa, no solo como materiales.", "bullets": ["Equipos principales.", "Instalación profesional.", "Estructura de montaje.", "Protecciones eléctricas.", "Cableado y canalización.", "Monitoreo.", "Trámite CFE.", "Garantías, experiencia y respaldo postventa."], "example": "No es lo mismo vender “12 paneles” que vender un sistema completo, instalado correctamente, monitoreado, garantizado y con trámite incluido."}, {"id": 63, "module": 4, "title": "Dudas frecuentes del cliente", "headline": "Una duda bien respondida acerca al cierre", "purpose": "Listar las dudas más comunes que todo asesor debe dominar.", "bullets": ["¿Cuánto voy a ahorrar?", "¿Cuántos paneles necesito?", "¿En cuánto tiempo recupero mi inversión?", "¿Qué pasa si está nublado?", "¿Qué pasa en la noche?", "¿Voy a seguir pagando CFE?", "¿Qué pasa si se va la luz?", "¿Necesito baterías?", "¿Qué garantía tiene?", "¿Ustedes hacen el trámite?", "¿Puedo crecer después?"], "activity": "Cada alumno elige tres dudas y responde en lenguaje de cliente, no de ingeniero."}, {"id": 64, "module": 4, "title": "Cómo responder dudas técnicas sin sobreprometer", "headline": "Responder con seguridad, pero sin inventar", "purpose": "Proteger al asesor y a la empresa evitando respuestas técnicas improvisadas.", "bullets": ["Responder solo lo que se domina.", "Usar lenguaje claro.", "Evitar prometer ahorros exactos.", "Aclarar que la producción es estimada.", "Explicar que ingeniería valida condiciones finales.", "No inventar cuando haya dudas.", "Escalar proyectos especiales."], "example": "Para darle una respuesta responsable, ese punto lo validamos con ingeniería antes de confirmarlo."}, {"id": 65, "module": 4, "title": "Qué es una objeción", "headline": "Objeción no significa rechazo", "purpose": "Ayudar al asesor a entender la objeción como una preocupación que debe resolverse.", "bullets": ["Una objeción es una preocupación antes de avanzar.", "Puede venir de miedo a equivocarse.", "Puede venir de falta de información.", "Puede venir de comparación de precios.", "Puede venir de desconfianza o falta de presupuesto.", "No debe responderse con pelea, sino con método."], "example": "Duda: necesita información. Objeción: tiene una preocupación. Excusa: no está listo o no tiene interés real."}, {"id": 66, "module": 4, "title": "Método para manejar objeciones", "headline": "Escuchar, validar, aclarar, responder y cerrar", "purpose": "Dar un método replicable para manejar objeciones sin discutir.", "bullets": ["Escuchar: no interrumpir al cliente.", "Validar: reconocer su preocupación.", "Aclarar: identificar la verdadera objeción.", "Responder: explicar con claridad.", "Cerrar siguiente paso: guiar la conversación hacia avance."], "example": "Entiendo que le parezca una inversión importante. Para ayudarle mejor, ¿su duda principal es el precio inicial o el tiempo de recuperación?", "activity": "Practicar el método con tres objeciones rápidas."}, {"id": 67, "module": 4, "title": "Objeción: Está muy caro", "headline": "Regresar al recibo y al valor de la solución", "purpose": "Entrenar una respuesta profesional ante la objeción de precio.", "bullets": ["No pelear.", "No ofrecer descuento de inmediato.", "No hablar solo de materiales.", "Validar que es una inversión importante.", "Regresar al recibo.", "Comparar contra lo que seguirá pagando.", "Explicar lo que incluye.", "Hablar de ahorro, garantías y respaldo."], "example": "Entiendo, es una inversión importante. Más que verlo solo como un gasto inicial, lo ideal es compararlo contra lo que actualmente paga de luz y lo que seguirá pagando si no hace ningún cambio."}, {"id": 68, "module": 4, "title": "Objeción: Me cotizaron más barato", "headline": "Comparar alcances, no atacar a la competencia", "purpose": "Preparar al asesor para competir con claridad, valor y respaldo.", "bullets": ["No hablar mal de la competencia.", "Pedir comparar alcances.", "Revisar equipos incluidos.", "Revisar protecciones.", "Revisar instalación.", "Revisar trámite.", "Revisar garantías.", "Revisar monitoreo y postventa."], "example": "Claro, es normal encontrar diferentes precios. Lo importante es comparar qué incluye cada propuesta: equipos, instalación, protecciones, trámite, garantías, monitoreo y respaldo técnico."}, {"id": 69, "module": 4, "title": "Objeción: Lo voy a pensar", "headline": "No se combate; se desglosa", "purpose": "Enseñar a descubrir qué hay detrás de una respuesta ambigua.", "bullets": ["Puede significar que no entendió bien.", "Puede tener duda sobre el precio.", "Puede necesitar consultar con alguien.", "Puede no ver urgencia.", "Puede querer comparar.", "El asesor debe aclarar sin presionar."], "example": "Claro, es una decisión importante. Para ayudarle a revisarlo mejor, ¿lo que le gustaría pensar es el precio, el ahorro esperado, el financiamiento o algún punto técnico del sistema?"}, {"id": 70, "module": 4, "title": "Objeción: No quiero problemas con CFE", "headline": "El miedo a CFE se responde con proceso", "purpose": "Dar una respuesta clara ante el temor del cliente al trámite o a la interconexión.", "bullets": ["El cliente necesita saber que no se improvisa.", "Existe un proceso de trámite.", "Se revisa su recibo y servicio.", "La instalación debe hacerse correctamente.", "El medidor y el esquema se validan.", "El equipo técnico acompaña el proceso."], "example": "Precisamente por eso trabajamos con una instalación profesional y con el trámite correspondiente. La idea no es improvisar, sino hacerlo correctamente desde el inicio."}, {"id": 71, "module": 4, "title": "Objeción: No tengo dinero ahorita", "headline": "No todos los cierres son inmediatos", "purpose": "Mostrar caminos profesionales cuando el cliente sí tiene interés, pero no puede avanzar todavía.", "bullets": ["Revisar una opción más ajustada.", "Plantear financiamiento si existe.", "Dividir el proyecto en etapas si técnicamente aplica.", "Programar seguimiento.", "Mantenerlo en base de datos.", "No presionar de más."], "example": "Lo entiendo. En ese caso podemos revisar si le conviene iniciar con una opción más ajustada o valorar alguna alternativa de financiamiento para que el ahorro le ayude a justificar la inversión."}, {"id": 72, "module": 4, "title": "Visita técnica como herramienta de confianza", "headline": "La visita técnica también vende", "purpose": "Replantear la visita técnica como una herramienta comercial, no solo operativa.", "bullets": ["Confirma viabilidad.", "Genera confianza.", "Revisa techo y espacio.", "Identifica sombras.", "Revisa medidor y centro de carga.", "Resuelve dudas en sitio.", "Muestra profesionalismo.", "Prepara una instalación más segura."], "example": "La visita técnica nos permite confirmar que la propuesta sea viable, segura y correctamente instalada en su propiedad."}, {"id": 73, "module": 4, "title": "Cómo cerrar después de la visita técnica", "headline": "Después de la visita, la venta debe avanzar", "purpose": "Evitar que la visita técnica pierda fuerza comercial por falta de seguimiento.", "bullets": ["Agradecer el tiempo del cliente.", "Confirmar hallazgos principales.", "Aclarar si hubo ajustes.", "Explicar siguiente paso.", "Definir fecha de entrega o actualización de propuesta.", "Resolver dudas pendientes.", "Pedir decisión o avance cuando corresponda."], "example": "Ya con la visita confirmamos que sí hay espacio y condiciones para instalar. El siguiente paso sería ajustar la propuesta final y, si está de acuerdo, programar su fecha de instalación."}, {"id": 74, "module": 4, "title": "Señales de compra", "headline": "Cuando el cliente pregunta cómo seguimos, está cerca del cierre", "purpose": "Ayudar al asesor a reconocer señales de compra para no dejar pasar oportunidades.", "bullets": ["Pregunta por fecha de instalación.", "Pregunta por formas de pago.", "Pregunta por anticipo.", "Pregunta por garantías.", "Pide hablar con su pareja o socio.", "Pregunta cuánto tarda el trámite.", "Pregunta si se puede instalar antes de cierta fecha.", "Pregunta qué necesita para iniciar.", "Pide ajustar la propuesta."], "activity": "Identificar señales de compra en conversaciones simuladas."}, {"id": 75, "module": 4, "title": "Técnicas de cierre", "headline": "Cerrar es guiar al siguiente paso lógico", "purpose": "Mostrar diferentes tipos de cierre para diferentes momentos del proceso comercial.", "bullets": ["Cierre de visita: agendar validación técnica.", "Cierre de propuesta: confirmar si la solución hace sentido.", "Cierre de decisión: detectar si falta algo para avanzar.", "Cierre de anticipo: apartar fecha de instalación.", "Cierre de agenda: definir día o ventana de instalación.", "No siempre se cierra la venta completa; a veces se cierra el siguiente paso."], "example": "¿Le hace sentido esta propuesta con base en su recibo? Si es así, el siguiente paso sería apartar fecha de instalación con el anticipo."}, {"id": 76, "module": 4, "title": "Seguimiento profesional por WhatsApp", "headline": "Dar seguimiento no es molestar; es acompañar la decisión", "purpose": "Definir cómo dar seguimiento con respeto, claridad y propósito.", "bullets": ["Debe ser breve.", "Debe ser claro.", "Debe ser respetuoso.", "Debe ser personalizado.", "Debe tener un motivo.", "Debe proponer un siguiente paso.", "No debe sonar desesperado.", "No debe repetir siempre el mismo mensaje."], "activity": "Crear mensajes de seguimiento para: pedir recibo, agendar visita, dar seguimiento a cotización, pedir anticipo y retomar cliente frío."}, {"id": 77, "module": 4, "title": "Roleplay final de ventas", "headline": "De prospecto a cierre", "purpose": "Practicar el proceso completo de venta en una dinámica aplicada.", "bullets": ["Recibir un prospecto.", "Solicitar recibo CFE.", "Identificar oportunidad.", "Presentar propuesta.", "Responder dudas.", "Manejar una objeción.", "Proponer visita técnica o cierre.", "Definir siguiente paso."], "activity": "Cada alumno realiza una simulación completa. Se evalúa claridad, seguridad, diagnóstico, manejo de objeción y cierre."}, {"id": 78, "module": 4, "title": "Cierre del módulo", "headline": "La confianza vende más que la presión", "purpose": "Cerrar el módulo reforzando las ideas centrales del entrenamiento comercial.", "bullets": ["La venta solar inicia con diagnóstico.", "El recibo es la base de la conversación.", "La propuesta debe presentarse, no solo enviarse.", "Las dudas deben responderse con claridad.", "Las objeciones se manejan con método.", "La visita técnica genera confianza.", "El seguimiento debe ser profesional.", "El cierre es guiar al cliente al siguiente paso."], "activity": "Cierre grupal: cada alumno comparte una técnica que empezará a aplicar desde su siguiente prospecto."}];
+    const modules = {"1": {"label": "Módulo 1", "title": "Fundamentos de Energía Solar", "theme": "m1", "duration": "4 h", "icon": "☀"}, "2": {"label": "Módulo 2", "title": "Análisis del Cliente", "theme": "m2", "duration": "4 h", "icon": "◉"}, "3": {"label": "Módulo 3", "title": "Diseño del Proyecto", "theme": "m3", "duration": "2 h", "icon": "◆"}, "4": {"label": "Módulo 4", "title": "Ventas, Objeciones y Cierre", "theme": "m4", "duration": "4 h", "icon": "✦"}};
+    const toolkitSections = {
+      caso: {
+        label: 'Caso guía',
+        module: 'Todo',
+        render: () => `
+          <div class="toolHero">
+            <h3>Caso integrador: Abarrotes El Sol</h3>
+            <p>Usa este caso durante Módulos 2, 3 y 4 para practicar diagnóstico, propuesta, objeciones y cierre sin inventar datos sobre la marcha.</p>
+          </div>
+          <div class="toolGrid">
+            <div class="toolBlock">
+              <h4>Datos del cliente</h4>
+              <div class="miniTable">
+                <div class="miniRow"><strong>Tipo</strong><span>Comercial pequeño, tienda de abarrotes con refrigeración.</span></div>
+                <div class="miniRow"><strong>Tarifa</strong><span>PDBT. Recibo mensual, operación de 8:00 a 22:00.</span></div>
+                <div class="miniRow"><strong>Dolor</strong><span>Recibos altos en verano y preocupación por aumentos futuros.</span></div>
+                <div class="miniRow"><strong>Decisor</strong><span>Dueña y socio. Necesitan entender inversión, ahorro y proceso CFE.</span></div>
+              </div>
+            </div>
+            <div class="toolBlock">
+              <h4>Datos simulados del recibo</h4>
+              <div class="miniTable">
+                <div class="miniRow"><strong>Promedio mensual</strong><span>1,650 kWh.</span></div>
+                <div class="miniRow"><strong>Consumo anual</strong><span>19,800 kWh.</span></div>
+                <div class="miniRow"><strong>Mes alto</strong><span>2,150 kWh por refrigeración y clima.</span></div>
+                <div class="miniRow"><strong>Importe promedio</strong><span>$6,800 MXN mensuales aproximados.</span></div>
+              </div>
+            </div>
+            <div class="toolBlock">
+              <h4>Condiciones de sitio</h4>
+              <ul class="toolList">
+                <li>Azotea disponible estimada: 72 m².</li>
+                <li>Sombra parcial por tinaco durante la tarde.</li>
+                <li>Centro de carga accesible, requiere validación técnica.</li>
+                <li>Cliente quiere recuperar inversión en un plazo razonable.</li>
+              </ul>
+            </div>
+            <div class="toolBlock">
+              <h4>Objetivo de práctica</h4>
+              <ul class="toolList">
+                <li>Diagnosticar oportunidad comercial.</li>
+                <li>Definir datos faltantes antes de cotizar.</li>
+                <li>Proponer cobertura preliminar sin prometer ahorro exacto.</li>
+                <li>Responder objeción: "me cotizaron más barato".</li>
+              </ul>
+            </div>
+          </div>`
+      },
+      glosario: {
+        label: 'Glosario',
+        module: 'M1',
+        render: () => `
+          <div class="toolHero">
+            <h3>Glosario mínimo para vender sin enredarse</h3>
+            <p>Úsalo al cierre del Módulo 1 como repaso rápido antes de pasar al recibo CFE.</p>
+          </div>
+          <div class="toolGrid">
+            <div class="toolBlock"><h4>kW</h4><p>Potencia instantánea. Sirve para hablar del tamaño de equipos o capacidad en un momento específico.</p></div>
+            <div class="toolBlock"><h4>kWh</h4><p>Energía consumida o producida durante el tiempo. Es lo que normalmente ve el cliente en el recibo.</p></div>
+            <div class="toolBlock"><h4>kWp o kW instalado</h4><p>Tamaño nominal del sistema solar. No significa que produzca esa potencia todo el día.</p></div>
+            <div class="toolBlock"><h4>Hora solar pico</h4><p>Forma simple de resumir radiación útil para estimaciones preliminares de producción.</p></div>
+            <div class="toolBlock"><h4>Interconexión</h4><p>Proceso para conectar el sistema a red bajo el esquema aplicable. No se debe improvisar ni prometer sin validar.</p></div>
+            <div class="toolBlock"><h4>Producción estimada</h4><p>Proyección basada en zona, equipo, orientación, sombras y pérdidas. Nunca debe venderse como garantía exacta.</p></div>
+          </div>`
+      },
+      recibo: {
+        label: 'Plantilla recibo',
+        module: 'M2',
+        render: () => `
+          <div class="toolHero">
+            <h3>Plantilla de lectura de recibo CFE</h3>
+            <p>La meta es que el asesor llegue a una conclusión comercial, no solo copie datos.</p>
+          </div>
+          <div class="toolGrid">
+            <div class="toolBlock wide">
+              <h4>Datos que se capturan</h4>
+              <div class="miniTable">
+                <div class="miniRow"><strong>Identificación</strong><span>Nombre, domicilio, RPU o número de servicio, tipo de cliente.</span></div>
+                <div class="miniRow"><strong>Tarifa y periodo</strong><span>Tarifa, periodo facturado, si el consumo parece normal o atípico.</span></div>
+                <div class="miniRow"><strong>Consumo</strong><span>kWh del periodo, historial 12 meses, promedio mensual y consumo anual.</span></div>
+                <div class="miniRow"><strong>Importe</strong><span>Monto pagado, meses altos, meses bajos y dolor económico del cliente.</span></div>
+                <div class="miniRow"><strong>Conclusión</strong><span>Oportunidad alta, media o baja; datos faltantes; siguiente paso recomendado.</span></div>
+              </div>
+            </div>
+            <div class="toolBlock">
+              <h4>Preguntas de diagnóstico</h4>
+              <ul class="toolList">
+                <li>¿Ese consumo representa un mes normal?</li>
+                <li>¿Hay nuevos equipos o planes de crecimiento?</li>
+                <li>¿El cliente usa más energía de día o de noche?</li>
+                <li>¿Quién toma la decisión final?</li>
+              </ul>
+            </div>
+            <div class="toolBlock">
+              <h4>Resultado esperado</h4>
+              <p>Una frase clara: "Con base en su recibo, vemos una oportunidad porque..." y un siguiente paso: visita, propuesta, ingeniería o seguimiento.</p>
+            </div>
+          </div>`
+      },
+      matriz: {
+        label: 'Matriz',
+        module: 'M2-M3',
+        render: () => `
+          <div class="toolHero">
+            <h3>Matriz simple de oportunidad</h3>
+            <p>Puntúa rápido para priorizar prospectos y evitar dedicar el mismo esfuerzo a todos.</p>
+          </div>
+          <div class="scoreGrid">
+            <div class="head">Criterio</div><div class="head">0</div><div class="head">1</div><div class="head">2</div>
+            <div>Recibo / consumo</div><div>Bajo o incompleto</div><div>Medio</div><div>Alto y claro</div>
+            <div>Tarifa / costo</div><div>Bajo impacto</div><div>Interesante</div><div>Dolor evidente</div>
+            <div>Horario de consumo</div><div>Mayormente noche</div><div>Mixto</div><div>Mucho consumo de día</div>
+            <div>Condición de sitio</div><div>Dudosa</div><div>Validable</div><div>Buena azotea / espacio</div>
+            <div>Decisión y urgencia</div><div>No claro</div><div>Interés medio</div><div>Decisor con urgencia</div>
+            <div>Presupuesto</div><div>Sin ruta</div><div>Requiere opciones</div><div>Puede avanzar</div>
+          </div>
+          <div class="toolGrid">
+            <div class="toolBlock"><h4>Lectura del puntaje</h4><p>0-4: nutrir o descartar. 5-8: seguimiento y datos faltantes. 9-12: prioridad comercial.</p></div>
+            <div class="toolBlock"><h4>Regla de oro</h4><p>Si el puntaje es alto pero falta validación técnica, no cierres promesas: cierra el siguiente paso.</p></div>
+          </div>`
+      },
+      checklist: {
+        label: 'Checklists',
+        module: 'Todo',
+        render: () => `
+          <div class="toolHero">
+            <h3>Checklists comerciales para no saltarse pasos</h3>
+            <p>Funcionan como control de calidad antes de cotizar, presentar y cerrar.</p>
+          </div>
+          <div class="toolGrid">
+            <div class="toolBlock">
+              <h4>Antes de cotizar</h4>
+              <ul class="toolList">
+                <li>Recibo completo y legible.</li>
+                <li>Tarifa y periodo identificados.</li>
+                <li>Promedio mensual calculado.</li>
+                <li>Cliente y decisor entendidos.</li>
+                <li>Datos faltantes detectados.</li>
+              </ul>
+            </div>
+            <div class="toolBlock">
+              <h4>Antes de presentar propuesta</h4>
+              <ul class="toolList">
+                <li>Problema del cliente resumido.</li>
+                <li>Solución recomendada explicada.</li>
+                <li>Alcance, garantías y trámite claros.</li>
+                <li>Ahorro comunicado como estimación.</li>
+                <li>Siguiente paso definido.</li>
+              </ul>
+            </div>
+            <div class="toolBlock">
+              <h4>Antes de cerrar</h4>
+              <ul class="toolList">
+                <li>Objeción principal aclarada.</li>
+                <li>Comparación contra no hacer nada.</li>
+                <li>Forma de pago o financiamiento revisado.</li>
+                <li>Visita técnica o validación lista.</li>
+                <li>Fecha o acción concreta acordada.</li>
+              </ul>
+            </div>
+            <div class="toolBlock">
+              <h4>Lo que no se debe prometer</h4>
+              <ul class="toolList">
+                <li>Ahorros exactos.</li>
+                <li>Producción fija todos los días.</li>
+                <li>Aprobación automática de CFE.</li>
+                <li>Instalación sin validar sitio.</li>
+                <li>Comparaciones sin revisar alcance.</li>
+              </ul>
+            </div>
+          </div>`
+      },
+      guiones: {
+        label: 'Guiones',
+        module: 'M4',
+        render: () => `
+          <div class="toolHero">
+            <h3>Guiones breves para WhatsApp y llamada</h3>
+            <p>No son textos para memorizar: son estructuras para sonar claro, profesional y humano.</p>
+          </div>
+          <div class="toolGrid">
+            <div class="toolBlock"><h4>Pedir recibo</h4><div class="scriptLine">Para hacerle una propuesta real y no venderle de más ni de menos, necesitamos revisar su recibo de CFE. Con eso calculamos una recomendación más responsable.</div></div>
+            <div class="toolBlock"><h4>Presentar propuesta</h4><div class="scriptLine">Con base en su consumo, detectamos esta oportunidad de ahorro. Le explico primero el problema, luego el sistema recomendado y al final vemos inversión y siguiente paso.</div></div>
+            <div class="toolBlock"><h4>Precio alto</h4><div class="scriptLine">Entiendo que es una inversión importante. Lo ideal es compararla contra lo que seguirá pagando si no hace ningún cambio y contra lo que incluye el proyecto completo.</div></div>
+            <div class="toolBlock"><h4>Seguimiento</h4><div class="scriptLine">Hola, le escribo para saber si pudo revisar la propuesta. Si le parece, puedo ayudarle a resolver dudas y definir si el siguiente paso sería visita técnica o ajuste de alcance.</div></div>
+          </div>`
+      },
+      rubrica: {
+        label: 'Rúbrica',
+        module: 'M4',
+        render: () => `
+          <div class="toolHero">
+            <h3>Rúbrica para roleplay final</h3>
+            <p>Evalúa habilidades observables. Sirve para retroalimentar sin hacerlo personal.</p>
+          </div>
+          <div class="scoreGrid">
+            <div class="head">Criterio</div><div class="head">1</div><div class="head">3</div><div class="head">5</div>
+            <div>Claridad</div><div>Confunde términos</div><div>Explica con apoyo</div><div>Explica simple y seguro</div>
+            <div>Diagnóstico</div><div>No pide datos</div><div>Pide recibo</div><div>Conecta recibo con oportunidad</div>
+            <div>Valor</div><div>Habla solo de paneles</div><div>Menciona ahorro</div><div>Construye solución completa</div>
+            <div>Objeción</div><div>Discute o descuenta</div><div>Responde parcialmente</div><div>Escucha, aclara y guía</div>
+            <div>Cierre</div><div>No pide avance</div><div>Propone seguimiento</div><div>Cierra siguiente paso concreto</div>
+          </div>
+          <div class="toolGrid">
+            <div class="toolBlock"><h4>Dinámica sugerida</h4><p>3 minutos de venta, 2 minutos de objeción, 1 minuto para cerrar el siguiente paso y 2 minutos de retroalimentación.</p></div>
+            <div class="toolBlock"><h4>Meta mínima</h4><p>Que cada alumno salga con una frase para pedir recibo, una forma de presentar valor y una respuesta a objeción.</p></div>
+          </div>`
+      }
+    };
+    let current = Number(new URLSearchParams(window.location.search).get('slide') || '1') - 1;
+    if (Number.isNaN(current)) current = 0;
+    current = Math.max(0, Math.min(current, slides.length - 1));
+
+    const slideEl = document.getElementById('slide');
+    const counterEl = document.getElementById('counter');
+    const progressFill = document.getElementById('progressFill');
+    const prevZone = document.getElementById('prevZone');
+    const nextZone = document.getElementById('nextZone');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+    const overviewButton = document.getElementById('overviewButton');
+    const toolkitButton = document.getElementById('toolkitButton');
+    const closeOverview = document.getElementById('closeOverview');
+    const closeToolkit = document.getElementById('closeToolkit');
+    const overviewPanel = document.getElementById('overviewPanel');
+    const toolkitPanel = document.getElementById('toolkitPanel');
+    const scrim = document.getElementById('scrim');
+    const overviewList = document.getElementById('overviewList');
+    const moduleTabs = document.getElementById('moduleTabs');
+    const toolkitTabs = document.getElementById('toolkitTabs');
+    const toolkitContent = document.getElementById('toolkitContent');
+    const moduleIndicator = document.getElementById('moduleIndicator');
+    let activeModuleFilter = 'all';
+    let activeTool = 'caso';
+
+    function esc(v) {
+      return (v ?? '').toString().replace(/[&<>"']/g, c => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      }[c]));
+    }
+    function densityScore(s) {
+      const bullets = (s.bullets || []).join(' ');
+      const extra = (s.example || '') + ' ' + (s.activity || '') + ' ' + (s.purpose || '');
+      return bullets.length + extra.length;
+    }
+    function densityClass(s) {
+      const score = densityScore(s);
+      const bulletCount = (s.bullets || []).length;
+      if (score > 760 || bulletCount > 9) return 'ultraDense';
+      if (score > 500 || bulletCount > 7) return 'denseSlide';
+      return '';
+    }
+    function headClass(text) {
+      const len = esc(text).length;
+      if (len < 42) return 'short';
+      if (len < 72) return 'medium';
+      return 'long';
+    }
+
+    function renderCover(s, mod) {
+      const chips = (s.bullets || []).slice(0,4).map(b => `<div class="chip">${esc(b)}</div>`).join('');
+      return `
+      <div class="hero" style="height:100%">
+        <div class="coverCanvas"></div>
+        <div class="coverLayout">
+          <div class="coverMain">
+            <div class="logoWrap"><img src="${logo}" alt="CIT Solar"></div>
+            <div>
+              <div class="eyebrow">${mod.label} · ${mod.duration}</div>
+              <h1 class="headline ${headClass(s.headline)}">${esc(s.headline)}</h1>
+              <p class="subhead">${esc(s.purpose)}</p>
+            </div>
+            <div class="coverBadges">
+              <div class="coverBadge">Curso VIP</div>
+              <div class="coverBadge">Brayan Mora</div>
+              <div class="coverBadge">${mod.title}</div>
+            </div>
+          </div>
+          <div class="coverPanel">
+            <h3>Puntos clave del módulo</h3>
+            <div class="chipGrid">${chips}</div>
+          </div>
+        </div>
+        <div class="coverBrand">CIT Solar · Curso VIP Ventas de Sistemas Solares</div>
+      </div>`;
+    }
+
+    function toolCallout(s) {
+      const callouts = {
+        18: { tool:'glosario', title:'Cierre práctico', text:'Usa el glosario del kit para comprobar que todos puedan explicar conceptos sin tecnicismos.' },
+        38: { tool:'recibo', title:'Plantilla de trabajo', text:'Abre la plantilla de recibo y llena el diagnóstico del caso antes de clasificar la oportunidad.' },
+        48: { tool:'caso', title:'Caso guía', text:'Resuelve Abarrotes El Sol: consumo, cobertura preliminar, datos faltantes y validación necesaria.' },
+        77: { tool:'rubrica', title:'Evaluación del roleplay', text:'Usa la rúbrica del kit para dar retroalimentación clara y medir avance comercial.' }
+      };
+      const item = callouts[s.id];
+      if (!item) return '';
+      return `<div class="card toolCallout"><h3 class="cardTitle">${esc(item.title)}</h3><p>${esc(item.text)}</p><button class="toolOpenInline" type="button" data-tool="${item.tool}">Abrir en kit</button></div>`;
+    }
+
+    function renderStandard(s, mod) {
+      const dense = densityScore(s) > 500 || (s.bullets || []).length > 7;
+      const bulletClass = dense ? 'dense' : 'normal';
+      const cols2 = (s.bullets || []).length >= 4 ? 'cols2' : '';
+      const bullets = (s.bullets || []).map(b => `
+        <div class="bullet ${bulletClass}"><span class="tick">✓</span><span>${esc(b)}</span></div>`).join('');
+
+      let cards = '';
+      if (s.example) {
+        cards += `<div class="card"><h3 class="cardTitle">Ejemplo</h3><p>${esc(s.example)}</p></div>`;
+      }
+      if (s.activity) {
+        cards += `<div class="card"><h3 class="cardTitle">Ejercicio / dinámica</h3><p>${esc(s.activity)}</p><div class="exerciseLines"><div></div><div></div><div></div></div></div>`;
+      }
+      if (!cards) {
+        cards += `<div class="card"><h3 class="cardTitle">Enfoque del expositor</h3><p>Explica el tema con claridad, usando esta lámina como apoyo visual y palabras clave.</p></div>`;
+      }
+      cards += toolCallout(s);
+      return `
+      <section class="hero">
+        <div class="heroTop">
+          <div class="logoWrap"><img src="${logo}" alt="CIT Solar"></div>
+          <div class="heroMeta">
+            <div class="pill">${mod.label}</div>
+            <div class="pill">${mod.duration}</div>
+          </div>
+        </div>
+        <div class="heroText">
+          <div class="eyebrow">${esc(s.title)}</div>
+          <h1 class="headline ${headClass(s.headline)}">${esc(s.headline)}</h1>
+          <p class="subhead">${esc(s.purpose)}</p>
+        </div>
+      </section>
+      <section class="body">
+        <div class="left">
+          <div class="sectionTitle"><span class="box">01</span> Objetivo</div>
+          <p class="objective">${esc(s.purpose)}</p>
+          <div class="sectionTitle"><span class="box">02</span> Contenido principal</div>
+          <div class="bulletGrid ${cols2}">${bullets}</div>
+        </div>
+        <aside class="right"><div class="rightStack">${cards}</div></aside>
+      </section>`;
+    }
+
+    function renderModuleTabs() {
+      const moduleButtons = Object.entries(modules).map(([id, mod]) => {
+        const count = slides.filter(s => String(s.module) === id).length;
+        const active = activeModuleFilter === id ? 'active' : '';
+        return `<button class="moduleTab ${active}" type="button" data-module="${id}">${esc(mod.label.replace('Módulo ', 'M'))}<br><span class="srOnly">${count} láminas</span></button>`;
+      }).join('');
+      moduleTabs.innerHTML = `<button class="moduleTab ${activeModuleFilter === 'all' ? 'active' : ''}" type="button" data-module="all">Todo</button>${moduleButtons}`;
+    }
+
+    function renderOverviewList() {
+      renderModuleTabs();
+      const visibleSlides = activeModuleFilter === 'all'
+        ? slides
+        : slides.filter(s => String(s.module) === activeModuleFilter);
+      overviewList.innerHTML = visibleSlides.map(s => {
+        const index = slides.findIndex(item => item.id === s.id);
+        const mod = modules[s.module] || {};
+        return `
+          <button class="slideJump ${index === current ? 'active' : ''}" type="button" data-slide="${index}">
+            <span class="slideNumber">${String(index + 1).padStart(2, '0')}</span>
+            <span>
+              <strong>${esc(s.headline)}</strong>
+              <span>${esc(mod.label || 'Módulo')} · ${esc(s.title)}</span>
+            </span>
+          </button>`;
+      }).join('');
+    }
+
+    function fitSlide() {
+      slideEl.classList.remove('overflowTight', 'overflowTighter');
+      requestAnimationFrame(() => {
+        if (slideEl.scrollHeight > slideEl.clientHeight + 2 || slideEl.scrollWidth > slideEl.clientWidth + 2) {
+          slideEl.classList.add('overflowTight');
+        }
+        requestAnimationFrame(() => {
+          if (slideEl.scrollHeight > slideEl.clientHeight + 2 || slideEl.scrollWidth > slideEl.clientWidth + 2) {
+            slideEl.classList.add('overflowTighter');
+          }
+        });
+      });
+    }
+
+    function setOverview(open) {
+      if (open) {
+        document.body.classList.remove('toolkitOpen');
+        toolkitPanel.setAttribute('aria-hidden', 'true');
+      }
+      document.body.classList.toggle('overviewOpen', open);
+      overviewPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) renderOverviewList();
+    }
+
+    function suggestedTool() {
+      const mod = slides[current]?.module;
+      if (mod === 1) return 'glosario';
+      if (mod === 2) return 'recibo';
+      if (mod === 3) return 'matriz';
+      if (mod === 4) return current >= 76 ? 'rubrica' : 'guiones';
+      return 'caso';
+    }
+
+    function renderToolkitTabs() {
+      toolkitTabs.innerHTML = Object.entries(toolkitSections).map(([key, tool]) => `
+        <button class="toolkitTab ${key === activeTool ? 'active' : ''}" type="button" data-tool="${key}">
+          ${esc(tool.label)}
+        </button>`).join('');
+    }
+
+    function renderToolkit() {
+      if (!toolkitSections[activeTool]) activeTool = 'caso';
+      const tool = toolkitSections[activeTool];
+      renderToolkitTabs();
+      toolkitContent.innerHTML = `
+        <div class="toolBlock wide">
+          <h4>${esc(tool.module)} · ${esc(tool.label)}</h4>
+          <p>Herramienta de apoyo para convertir la clase en práctica guiada.</p>
+        </div>
+        ${tool.render()}`;
+    }
+
+    function setToolkit(open, tool = null) {
+      if (open) {
+        document.body.classList.remove('overviewOpen');
+        overviewPanel.setAttribute('aria-hidden', 'true');
+        activeTool = tool || suggestedTool();
+      }
+      document.body.classList.toggle('toolkitOpen', open);
+      toolkitPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) renderToolkit();
+    }
+
+    function render() {
+      const s = slides[current];
+      const mod = modules[s.module] || {label:'Módulo', title:'Curso', theme:'m1', duration:''};
+      const isCover = (s.title || '').toLowerCase().includes('portada del módulo');
+      slideEl.className = `slide ${mod.theme} ${isCover ? 'cover' : densityClass(s)}`;
+      slideEl.innerHTML = isCover ? renderCover(s, mod) : renderStandard(s, mod);
+      counterEl.textContent = `${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      prevButton.disabled = current === 0;
+      nextButton.disabled = current === slides.length - 1;
+      moduleIndicator.innerHTML = `<span>${esc(mod.label)} · ${current + 1} / ${slides.length}</span><strong>${esc(mod.title)}</strong>`;
+      renderOverviewList();
+      fitSlide();
+      const url = new URL(window.location.href);
+      url.searchParams.set('slide', String(current + 1));
+      history.replaceState(null, '', url);
+    }
+
+    function next() { if (current < slides.length - 1) { current++; render(); } }
+    function prev() { if (current > 0) { current--; render(); } }
+
+    nextZone.addEventListener('click', next);
+    prevZone.addEventListener('click', prev);
+    nextButton.addEventListener('click', next);
+    prevButton.addEventListener('click', prev);
+    overviewButton.addEventListener('click', () => setOverview(true));
+    toolkitButton.addEventListener('click', () => setToolkit(true));
+    closeOverview.addEventListener('click', () => setOverview(false));
+    closeToolkit.addEventListener('click', () => setToolkit(false));
+    scrim.addEventListener('click', () => { setOverview(false); setToolkit(false); });
+    moduleTabs.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-module]');
+      if (!button) return;
+      activeModuleFilter = button.dataset.module;
+      renderOverviewList();
+    });
+    overviewList.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-slide]');
+      if (!button) return;
+      current = Number(button.dataset.slide);
+      setOverview(false);
+      render();
+    });
+    toolkitTabs.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-tool]');
+      if (!button) return;
+      activeTool = button.dataset.tool;
+      renderToolkit();
+    });
+    slideEl.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-tool]');
+      if (!button) return;
+      setToolkit(true, button.dataset.tool);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { setOverview(false); setToolkit(false); }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+      if (e.key === 'Home') { current = 0; render(); }
+      if (e.key === 'End') { current = slides.length - 1; render(); }
+    });
+    let touchStartX = null;
+    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', e => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 70) { dx < 0 ? next() : prev(); }
+      touchStartX = null;
+    });
+    render();
+  </script>
+</body>
+</html>
